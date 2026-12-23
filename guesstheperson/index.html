@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You can't find me! | Guess the Person</title>
+<meta name="description" content="Your friend is hiding in a crowd. Can you find them?">
+<meta property="og:title" content="You can't find me!"><meta property="og:description" content="I'm hiding in this crowd. Can you find me?"><meta property="og:image" content="https://play.chucklepunch.com/guesstheperson/davet.jpg"><meta property="og:url" content="https://play.chucklepunch.com/guesstheperson/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="simge.png">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px 16px;background:#7a45e6;color:#fff;font:700 18px/1.45 "Avenir Next",system-ui,sans-serif;text-align:center}
+main{width:100%;max-width:420px}img{width:148px;height:148px;border-radius:34px;box-shadow:0 10px 0 #2c1a66}h1{font-size:40px;line-height:1.08;margin:28px 0 8px;text-wrap:balance}
+a,button{display:block;width:100%;margin-top:16px;padding:19px 16px;border:0;border-radius:24px;font:inherit;font-size:21px;text-decoration:none;cursor:pointer}
+.ana{background:#ff3f74;color:#fff;box-shadow:0 6px 0 #b0205c}.yan{background:#fffaf2;color:#33264f;box-shadow:0 6px 0 #c9bfe0}a:focus-visible,button:focus-visible{outline:4px solid #ffc933;outline-offset:3px}
+small{display:block;margin-top:24px;font-size:15px;font-weight:600;opacity:.92}
+</style>
+</head>
+<body>
+<main>
+<img src="simge.png" alt="">
+<h1 id="b">You can't find me!</h1>
+<p id="p">Your friend is hiding in a crowd. Get the game and find them.</p>
+<a class="ana" id="indir" href="#">Get the game</a>
+<a class="yan" id="ac" href="#">I already have it</a>
+<small id="s">Your match is saved. When the game opens, tap "Allow Paste" and you go straight to your friend.</small>
+</main>
+<script>
+// Bu sayfayı yalnız oyunu yüklü olmayan görür: yüklüyse link doğrudan oyunu açar.
+// Kod # işaretinden sonra gelir, sunucuya hiç gönderilmez. MAGAZA boşken oyun yayında değildir.
+const MAGAZA = "";
+const kod = (location.hash.match(/[A-Za-z0-9_-]{40,80}/) || [""])[0], tr = (navigator.language || "").startsWith("tr"), $ = i => document.getElementById(i), S = (en, t) => tr ? t : en;
+if (tr) { document.documentElement.lang = "tr"; $("b").textContent = "Beni bulamazsın!"; $("p").textContent = "Arkadaşın bir kalabalığa saklandı. Oyunu indir ve onu bul."; $("indir").textContent = "Oyunu indir"; $("ac").textContent = "Oyun bende var"; $("s").textContent = "Maçın kaydedilir. Oyun açılınca \"Yapıştırmaya İzin Ver\"e bas, doğrudan arkadaşına gidersin."; }
+if (kod) $("ac").href = "guessperson://d/" + kod; else { $("ac").hidden = $("s").hidden = true; $("p").textContent = S("This link is incomplete. Ask your friend to send it again.", "Bu link eksik gelmiş. Arkadaşından yeniden yollamasını iste."); }
+if (MAGAZA) $("indir").href = MAGAZA; else { $("indir").hidden = true; $("ac").className = "ana"; $("ac").textContent = S("Open the game", "Oyunu aç"); if (kod) { $("p").textContent = S("Your friend is hiding in a crowd. Find them!", "Arkadaşın bir kalabalığa saklandı. Onu bul!"); $("s").textContent = S("Don't have the game yet? It is coming to the App Store soon.", "Oyun sende yok mu? Yakında App Store'da."); } }
+// İndirmeden önce maç linkini kopyala: oyun ilk açılışta oradan okur
+$("indir").addEventListener("click", async e => { if (!kod) return; e.preventDefault(); try { await navigator.clipboard.writeText(location.origin + "/guesstheperson/#" + kod + ".g"); } catch {} location.href = MAGAZA; });
+</script>
+</body>
+</html>
