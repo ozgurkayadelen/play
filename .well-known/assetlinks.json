@@ -1,0 +1,16 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "com.guesstheperson.hideseek",
+   "sha256_cert_fingerprints": [
+    "20:26:64:CB:8A:96:74:62:C0:55:50:A2:E8:4F:A2:62:07:3D:D7:F9:88:E0:C9:30:15:B9:0D:E5:7F:1D:A1:20",
+    "46:C3:66:99:B7:27:40:68:00:5F:42:55:83:EF:7D:DB:5E:0A:27:B4:D9:B9:A6:E3:D2:FA:18:66:A3:9A:F6:98",
+    "76:6B:1D:D3:21:91:D9:F7:7B:8D:5E:F2:98:E5:37:5B:06:F4:E4:D5:58:C6:63:77:94:72:57:91:19:35:FD:A4"
+   ]
+  }
+ }
+]

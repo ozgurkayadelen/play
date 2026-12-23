@@ -8,10 +8,10 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="simge.png">
 <style>
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px 16px;background:#7a45e6;color:#fff;font:700 18px/1.45 "Avenir Next",system-ui,sans-serif;text-align:center}
-main{width:100%;max-width:420px}img{width:148px;height:148px;border-radius:34px;box-shadow:0 10px 0 #2c1a66}h1{font-size:40px;line-height:1.08;margin:28px 0 8px;text-wrap:balance}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px 16px;background:#1f6fd1;color:#fff;font:700 18px/1.45 "Avenir Next",system-ui,sans-serif;text-align:center}
+main{width:100%;max-width:420px}img{width:148px;height:148px;border-radius:34px;box-shadow:0 10px 0 #12162a}h1{font-size:40px;line-height:1.08;margin:28px 0 8px;text-wrap:balance}
 a,button{display:block;width:100%;margin-top:16px;padding:19px 16px;border:0;border-radius:24px;font:inherit;font-size:21px;text-decoration:none;cursor:pointer}
-.ana{background:#ff3f74;color:#fff;box-shadow:0 6px 0 #b0205c}.yan{background:#fffaf2;color:#33264f;box-shadow:0 6px 0 #c9bfe0}a:focus-visible,button:focus-visible{outline:4px solid #ffc933;outline-offset:3px}
+.ana{background:#ff5a3c;color:#fff;box-shadow:0 6px 0 #b5341d}.yan{background:#f6efe3;color:#1b1f33;box-shadow:0 6px 0 #b9c6da}a:focus-visible,button:focus-visible{outline:4px solid #f2bc52;outline-offset:3px}
 small{display:block;margin-top:24px;font-size:15px;font-weight:600;opacity:.92}
 </style>
 </head>
@@ -27,10 +27,13 @@ small{display:block;margin-top:24px;font-size:15px;font-weight:600;opacity:.92}
 <script>
 // Bu sayfayı yalnız oyunu yüklü olmayan görür: yüklüyse link doğrudan oyunu açar.
 // Kod # işaretinden sonra gelir, sunucuya hiç gönderilmez. MAGAZA boşken oyun yayında değildir.
-const MAGAZA = "";
+const ANDROID = /Android/i.test(navigator.userAgent);
+// Android: dahili test (yalnız listedeki testçiler). iPhone: herkese açık TestFlight ya da App Store adresi çıkınca yazılacak.
+const MAGAZA = ANDROID ? "https://play.google.com/apps/internaltest/4701089557960408485" : "";
 const kod = (location.hash.match(/[A-Za-z0-9_-]{40,80}/) || [""])[0], tr = (navigator.language || "").startsWith("tr"), $ = i => document.getElementById(i), S = (en, t) => tr ? t : en;
 if (tr) { document.documentElement.lang = "tr"; $("b").textContent = "Beni bulamazsın!"; $("p").textContent = "Arkadaşın bir kalabalığa saklandı. Oyunu indir ve onu bul."; $("indir").textContent = "Oyunu indir"; $("ac").textContent = "Oyun bende var"; $("s").textContent = "Maçın kaydedilir. Oyun açılınca \"Yapıştırmaya İzin Ver\"e bas, doğrudan arkadaşına gidersin."; }
 if (kod) $("ac").href = "guessperson://d/" + kod; else { $("ac").hidden = $("s").hidden = true; $("p").textContent = S("This link is incomplete. Ask your friend to send it again.", "Bu link eksik gelmiş. Arkadaşından yeniden yollamasını iste."); }
+if (ANDROID && kod) $("s").textContent = S("Your match is saved. If the game opens on the menu, tap your invite link again.", "Maçın kaydedilir. Oyun menüde açılırsa davet linkine yeniden dokun.");
 if (MAGAZA) $("indir").href = MAGAZA; else { $("indir").hidden = true; $("ac").className = "ana"; $("ac").textContent = S("Open the game", "Oyunu aç"); if (kod) { $("p").textContent = S("Your friend is hiding in a crowd. Find them!", "Arkadaşın bir kalabalığa saklandı. Onu bul!"); $("s").textContent = S("Don't have the game yet? It is coming to the App Store soon.", "Oyun sende yok mu? Yakında App Store'da."); } }
 // İndirmeden önce maç linkini kopyala: oyun ilk açılışta oradan okur
 $("indir").addEventListener("click", async e => { if (!kod) return; e.preventDefault(); try { await navigator.clipboard.writeText(location.origin + "/guesstheperson/#" + kod + ".g"); } catch {} location.href = MAGAZA; });
